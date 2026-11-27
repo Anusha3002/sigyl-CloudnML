@@ -1,0 +1,5 @@
+# Core: everything the pipeline itself needs (pinned to versions that installed cleanly on Apple Silicon, Python 3.12).
+# mediapipe brings in OpenCV (opencv-contrib-python), so OpenCV is not listed separately.
+mediapipe==1.2.0
+numpy==2.5.4
+PyYAML==6.0.3

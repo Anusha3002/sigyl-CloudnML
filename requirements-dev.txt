@@ -1,0 +1,5 @@
+# For running the tests.
+-r requirements-client.txt
+-r requirements-service.txt
+pytest
+httpx

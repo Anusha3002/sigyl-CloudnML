@@ -1,0 +1,5 @@
+# For the laptop / Raspberry Pi: live demo, recording, benchmarks, charts.
+-r requirements.txt
+requests
+matplotlib
+Pillow
