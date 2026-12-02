@@ -1,0 +1,15 @@
+{
+  "label": "mac",
+  "mode": "local",
+  "clip": "clips/draw_guided2.mp4",
+  "note": "",
+  "when": "2026-12-02 13:41:57",
+  "client": {
+    "platform": "macOS-15.4.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.9",
+    "cpu_count": 10
+  },
+  "jpeg_quality": 80,
+  "realtime": false
+}
