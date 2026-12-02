@@ -2,6 +2,7 @@
 #   docker build -t gesture-service .
 #   docker run -d -p 8080:8080 -e API_KEY=choose-a-secret --restart unless-stopped gesture-service
 FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libegl1 libgles2 libgl1 libglib2.0-0 && rm -rf /var/lib/apt/lists/*
 
 # OpenCV (installed by mediapipe) needs these system libraries.
 RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 curl \
