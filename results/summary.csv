@@ -1,0 +1,5 @@
+label,mode,frames,fps,latency_p50,latency_p95,latency_p99,accuracy,kb_up_per_frame,kb_down_per_frame,encode_p50,client_detect_p50,network_p50,server_decode_p50,server_detect_p50,server_gesture_p50,server_recognize_p50,usd_per_hour
+anjali_mac_local,local,3171,80.6,11.76,13.59,24.98,1.0,0.0,0.0,0.0,0.0,0.0,0.0,11.71,0.01,0.0,
+anjali_to_gcp-cpu,remote_frames,3171,15.6,61.36,70.08,101.11,1.0,40.37,0.84,3.45,0.0,38.73,1.79,16.76,0.06,0.0,0.15094164
+anjali_to_gcp-cpu,remote_landmarks,3171,27.0,36.54,44.07,53.49,1.0,0.65,0.28,0.06,15.02,21.05,0.0,0.0,0.05,0.0,0.15094164
+mac,local,3171,156.7,5.42,10.34,15.8,1.0,0.0,0.0,0.0,0.0,0.0,0.0,5.38,0.01,0.0,
