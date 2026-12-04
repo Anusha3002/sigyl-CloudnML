@@ -1,0 +1,30 @@
+{
+  "label": "anjali_to_gcp-cpu",
+  "mode": "remote_frames",
+  "clip": "clips/draw.mp4",
+  "note": "e2-standard-4, us-east4-a",
+  "when": "2026-12-02 10:27:07",
+  "client": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "cpu_count": 8
+  },
+  "jpeg_quality": 80,
+  "realtime": false,
+  "server": {
+    "status": "ok",
+    "service_version": "1.0",
+    "sessions": 0,
+    "model_present": true,
+    "machine": "x86_64",
+    "system": "Linux",
+    "cpu_count": 4,
+    "versions": {
+      "python": "3.12.16",
+      "numpy": "2.5.4",
+      "cv2": "5.1.0",
+      "mediapipe": "1.2.0"
+    }
+  }
+}
