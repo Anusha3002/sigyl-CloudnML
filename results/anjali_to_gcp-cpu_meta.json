@@ -1,9 +1,9 @@
 {
   "label": "anjali_to_gcp-cpu",
-  "mode": "remote_frames",
-  "clip": "clips/draw.mp4",
+  "mode": "remote_landmarks",
+  "clip": "clips/draw_guided2.mp4",
   "note": "e2-standard-4, us-east4-a",
-  "when": "2026-12-02 10:27:07",
+  "when": "2026-12-04 15:26:32",
   "client": {
     "platform": "macOS-27.2.1-arm64-arm-64bit",
     "machine": "arm64",
@@ -15,7 +15,7 @@
   "server": {
     "status": "ok",
     "service_version": "1.0",
-    "sessions": 0,
+    "sessions": 1,
     "model_present": true,
     "machine": "x86_64",
     "system": "Linux",
