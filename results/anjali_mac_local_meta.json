@@ -1,0 +1,15 @@
+{
+  "label": "anjali_mac_local",
+  "mode": "local",
+  "clip": "clips/draw_guided2.mp4",
+  "note": "Anjali MacBook, local",
+  "when": "2026-12-04 17:12:35",
+  "client": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "cpu_count": 8
+  },
+  "jpeg_quality": 80,
+  "realtime": false
+}
