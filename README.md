@@ -149,18 +149,21 @@ measure it and report what you see. Stop or delete instances when you are not te
 1. **Record a clip** on the laptop. Start with the zoom gesture, then draw the sigils you list:
 
    ```
-   python -m bench.record_clip clips/draw.mp4 --seconds 25 --expect Ring,Slash,Rise
+   python -m bench.record_clip clips/draw_guided2.mp4 --seconds 60 --expect Heart,Quake,Buckler,Shield
    ```
 
    Copy the same clip (`.mp4`, `.times.txt`, `.expect.txt`) to every machine you test from.
+   All final results use `clips/draw_guided2.mp4`. `clips/draw.mp4` is our first clip: two of its strokes
+   merged, so it scored 25% locally and 0% in the cloud, and we do not use it (its cloud results are kept
+   in `results_old_clip/` for reference).
 
 2. **Run each configuration.** Use a different `--label` for every machine or instance:
 
    ```
-   python -m bench.run_bench --label mac  --mode local --video clips/draw.mp4
-   python -m bench.run_bench --label pi5  --mode local --video clips/draw.mp4
-   python -m bench.run_bench --label mac_to_gcp-cpu --mode remote_frames    --video clips/draw.mp4 --url http://SERVER_IP:8080 --note "e2-standard-4, us-east4-a"
-   python -m bench.run_bench --label mac_to_gcp-cpu --mode remote_landmarks --video clips/draw.mp4 --url http://SERVER_IP:8080 --note "e2-standard-4, us-east4-a"
+   python -m bench.run_bench --label mac  --mode local --video clips/draw_guided2.mp4
+   python -m bench.run_bench --label pi5  --mode local --video clips/draw_guided2.mp4
+   python -m bench.run_bench --label mac_to_gcp-cpu --mode remote_frames    --video clips/draw_guided2.mp4 --url http://SERVER_IP:8080 --note "e2-standard-4, us-east4-a"
+   python -m bench.run_bench --label mac_to_gcp-cpu --mode remote_landmarks --video clips/draw_guided2.mp4 --url http://SERVER_IP:8080 --note "e2-standard-4, us-east4-a"
    ```
 
    Each command does one warm-up run and 3 measured runs, and writes `results/<label>.csv`.
@@ -176,8 +179,26 @@ measure it and report what you see. Stop or delete instances when you are not te
 4. **Summarize**, with charts and optional hourly prices for cost:
 
    ```
-   python -m bench.summarize --plots --price gcp-cpu=0.134
+   python -m bench.summarize --plots --price anjali_to_gcp-cpu=0.15094164
    ```
+
+### Final results
+
+One recorded clip (`clips/draw_guided2.mp4`, 1,060 frames), one warm-up and three timed runs, 100% accuracy
+in every setup. The cloud runs were sent from a MacBook M1 over wifi to a VM in us-east4-a.
+
+| Setup | fps | p50 (ms) | p95 (ms) |
+| --- | --- | --- | --- |
+| MacBook Pro M4, local (`mac`) | 156.7 | 5.4 | 10.3 |
+| MacBook M1, local (`anjali_mac_local`) | 80.6 | 11.8 | 13.6 |
+| Raspberry Pi 5, local (`pi5`) | 33.2 | 28.3 | 32.2 |
+| Cloud CPU, landmarks (`anjali_to_gcp-cpu`) | 27.0 | 36.5 | 44.1 |
+| Cloud GPU T4, frames (`anjali_to_gcp-gpu`) | 15.7 | 61.7 | 75.1 |
+| Cloud CPU, frames (`anjali_to_gcp-cpu`) | 15.6 | 61.4 | 70.1 |
+
+The T4 container was started without GPU access, so the GPU run says nothing about GPU speed.
+Load-test results (`results/*_loadtest.csv`): one e2-standard-4 with one worker keeps up with 16 players in
+landmarks mode and 1 player in frames mode.
 
 ### Studying how strokes come out
 
